@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEFA Store SMK — Karya DKV, TITL & TKR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .badge-dkv { background-color: #EEF2FF; color: #4338CA; }
+    .badge-titl { background-color: #FEF3C7; color: #B45309; }
+    .badge-tkr { background-color: #ECFDF5; color: #047857; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+    <span id="toast-msg">Produk ditambahkan ke keranjang!</span>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-extrabold text-lg">T</div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900">TEFA<span class="text-blue-600">STORE</span></span>
+          <p class="text-[10px] text-slate-500 -mt-1 font-medium">Unit Produksi SMK</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#beranda" class="hover:text-blue-600 transition">Beranda</a>
+        <a href="#katalog" class="hover:text-blue-600 transition">Katalog Produk</a>
+        <a href="#tim" class="hover:text-blue-600 transition">Tim Pengembang</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="toggleAdminModal()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 transition">
+          <i class="fa-solid fa-gauge-high text-blue-600"></i> <span>Dashboard TEFA</span>
+        </button>
+        <button onclick="toggleCart()" class="relative inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="hidden sm:inline">Keranjang</span>
+          <span id="cart-count" class="bg-blue-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="beranda" class="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-block bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold px-3 py-1 rounded-full mb-4">
+          TEACHING FACTORY (TEFA) • KARYA SISWA SMK
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-4">
+          Produk Kreatif & Rekayasa Teknik Berkualitas Industri
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-7 max-w-xl">
+          Pesan langsung kaos sablon custom karya <strong>DKV</strong>, mesin pencacah rumput rakitan <strong>TITL</strong>, dan dekorasi dinding otomotif unik dari <strong>TKR</strong>.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#katalog" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-xl text-sm transition shadow-lg shadow-blue-600/25">
+            Belanja Sekarang
+          </a>
+          <button onclick="filterCategory('DKV')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-xl text-sm transition">
+            Custom Kaos DKV
+          </button>
+        </div>
+      </div>
+
+      <div class="grid gap-4">
+        <div class="bg-white/10 backdrop-blur border border-white/15 p-4 rounded-2xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-shirt"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">Jurusan DKV — Kaos Sablon Custom</h3>
+            <p class="text-xs text-slate-300">Cotton Combed 24s/30s, Sablon DTF & Plastisol, bisa unggah desain sendiri.</p>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 p-4 rounded-2xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">Jurusan TITL — Mesin Pencacah Rumput</h3>
+            <p class="text-xs text-slate-300">Motor 1 Fasa hemat daya dengan Overload Protector, siap kirim kargo.</p>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 p-4 rounded-2xl flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">Jurusan TKR — Hiasan Dinding Otomotif</h3>
+            <p class="text-xs text-slate-300">Upcycling komponen mesin bekas menjadi jam & wall art industrial.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG PRODUK -->
+  <section id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Katalog Produk Unit Produksi</h2>
+        <p class="text-slate-500 text-sm mt-1">Klik produk untuk memilih ukuran, kustomisasi, dan masukkan ke keranjang.</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+          <input type="text" id="search-input" onkeyup="renderProducts()" placeholder="Cari kaos, mesin, jam dinding..."
+            class="pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-64" />
+        </div>
+        <div class="flex gap-1.5 bg-slate-200/70 p-1 rounded-xl overflow-x-auto">
+          <button onclick="filterCategory('ALL')" id="btn-ALL" class="cat-btn bg-slate-900 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Semua</button>
+          <button onclick="filterCategory('DKV')" id="btn-DKV" class="cat-btn text-slate-700 hover:bg-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition">DKV</button>
+          <button onclick="filterCategory('TITL')" id="btn-TITL" class="cat-btn text-slate-700 hover:bg-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition">TITL</button>
+          <button onclick="filterCategory('TKR')" id="btn-TKR" class="cat-btn text-slate-700 hover:bg-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition">TKR</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- FOOTER & TIM PENGEMBANG -->
+  <footer id="tim" class="bg-slate-900 text-slate-300 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+      <div>
+        <h3 class="text-white font-extrabold text-lg mb-2">TEFA<span class="text-blue-500">STORE</span> SMK</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Platform E-Commerce Terpadu Unit Produksi Jurusan Desain Komunikasi Visual (DKV), Teknik Instalasi Tenaga Listrik (TITL), dan Teknik Kendaraan Ringan (TKR).
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-2">Kategori Jurusan</h4>
+        <ul class="text-xs space-y-1.5 text-slate-400">
+          <li>• DKV — Kaos Sablon Plastisol & DTF Custom</li>
+          <li>• TITL — Mesin Pencacah Rumput (Chopper)</li>
+          <li>• TKR — Hiasan Dinding & Jam Otomotif</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-2">Tim Pengembang (Kelas XII RPL 3)</h4>
+        <ul class="text-xs space-y-1 text-slate-400">
+          <li>1. <strong class="text-slate-200">Adinda Riski</strong> (Project Manager)</li>
+          <li>2. <strong class="text-slate-200">Agis Adela Zahra</strong> (UI/UX & Frontend)</li>
+          <li>3. <strong class="text-slate-200">Alisya</strong> (Backend & Database)</li>
+          <li>4. <strong class="text-slate-200">Amelia Shafanisa Putri</strong> (QA & Katalog)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-center text-xs text-slate-500">
+      &copy; 2026 Unit Produksi & Teaching Factory SMK — Dikembangkan oleh Tim Kelas XII RPL 3.
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div id="modal-content" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER KERANJANG & CHECKOUT -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-slate-900">Keranjang & Checkout</h3>
+        <button onclick="toggleCart()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3 overflow-y-auto max-h-[60vh]">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Pembeli *</label>
+            <input type="text" id="buyer-name" placeholder="Nama lengkap / Instansi" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">No. WhatsApp *</label>
+            <input type="text" id="buyer-phone" placeholder="08xxxxxxxxxx" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Alamat Pengiriman *</label>
+          <input type="text" id="buyer-address" placeholder="Alamat lengkap & kota tujuan" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Metode Pengiriman</label>
+          <select id="shipping-method" onchange="updateCartUI()" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white">
+            <option value="15000">Reguler (JNE / J&T) — Rp 15.000</option>
+            <option value="65000">Kargo Barang Berat (Khusus Mesin TITL) — Rp 65.000</option>
+            <option value="0">Ambil Langsung di Unit Produksi SMK — Gratis</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Metode Pembayaran</label>
+          <select id="payment-method" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white">
+            <option value="QRIS">QRIS Otomatis (E-Wallet & M-Banking)</option>
+            <option value="Virtual Account">Virtual Account Bank (BRI / BNI / Mandiri)</option>
+            <option value="Tunai di Sekolah">Bayar Tunai di Kasir TEFA Sekolah</option>
+          </select>
+        </div>
+        <div class="pt-2 border-t border-slate-200 space-y-1 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>Subtotal Produk</span>
+            <span id="cart-subtotal">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Ongkos Kirim</span>
+            <span id="cart-shipping">Rp 15.000</span>
+          </div>
+          <div class="flex justify-between font-extrabold text-base text-slate-900 pt-1">
+            <span>Total Bayar</span>
+            <span id="cart-total" class="text-blue-600">Rp 0</span>
+          </div>
+        </div>
+        <button onclick="checkoutOrder()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm transition">
+          <i class="fa-solid fa-bag-shopping mr-1.5"></i> Buat Pesanan Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INVOICE / STRUK PESANAN BERHASIL -->
+  <div id="invoice-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl text-center" id="invoice-content"></div>
+  </div>
+
+  <!-- MODAL DASHBOARD ADMIN TEFA -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-5">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900">Dashboard Admin Unit Produksi (TEFA)</h3>
+          <p class="text-xs text-slate-500">Pemantauan stok produk lintas jurusan & pesanan masuk secara real-time</p>
+        </div>
+        <button onclick="toggleAdminModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="admin-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const defaultProducts = [
+      {
+        id: 1,
+        jurusan: 'DKV',
+        name: 'Kaos Sablon Custom Cotton Combed 24s',
+        price: 85000,
+        stock: 45,
+        estimate: '2–3 Hari Kerja',
+        icon: 'fa-shirt',
+        colorBg: 'bg-indigo-100 text-indigo-600',
+        shortDesc: 'Sablon DTF & Plastisol tajam, bahan adem 100% cotton combed, bebas unggah desain sendiri.',
+        specs: {
+          'Bahan Kain': 'Cotton Combed 24s / 30s Premium',
+          'Teknik Sablon': 'DTF (Direct Transfer Film) & Plastisol',
+          'Pilihan Ukuran': 'S, M, L, XL, XXL',
+          'Promo Grosir': 'Diskon Rp 10.000/pcs untuk pembelian ≥ 12 pcs'
+        },
+        isCustomShirt: true
+      },
+      {
+        id: 2,
+        jurusan: 'DKV',
+        name: 'Kaos Tipografi Kreatif Edisi Karya Siswa',
+        price: 75000,
+        stock: 30,
+        estimate: 'Ready Stock',
+        icon: 'fa-palette',
+        colorBg: 'bg-indigo-100 text-indigo-600',
+        shortDesc: 'Desain ilustrasi vektor orisinal karya siswa jurusan DKV dengan tinta ramah lingkungan.',
+        specs: {
+          'Bahan Kain': 'Cotton Combed 30s Hitam / Putih',
+          'Teknik Sablon': 'Plastisol Raster High-Detail',
+          'Pilihan Ukuran': 'S, M, L, XL',
+          'Kemasan': 'Ziplock Bag + Stiker Eksklusif DKV'
+        },
+        isCustomShirt: true
+      },
+      {
+        id: 3,
+        jurusan: 'TITL',
+        name: 'Mesin Pencacah Rumput & Ranting (Chopper) 1 Fasa',
+        price: 2450000,
+        stock: 5,
+        estimate: 'Pre-Order 5–7 Hari',
+        icon: 'fa-bolt',
+        colorBg: 'bg-amber-100 text-amber-600',
+        shortDesc: 'Mesin pencacah pakan ternak & kompos bertenaga motor listrik hemat daya dengan pengaman beban.',
+        specs: {
+          'Daya Motor Listrik': '750 Watt / 1 HP (1 Fasa, 220V)',
+          'Kapasitas Cacah': '150 – 250 kg / jam',
+          'Sistem Pengaman': 'MCB & Thermal Overload Protector',
+          'Material Pisau': 'Baja Per Tempa (4 Mata Pisau)',
+          'Rangka': 'Besi Siku 4x4 Tebal + Roda Dorong'
+        },
+        isHeavyCargo: true
+      },
+      {
+        id: 4,
+        jurusan: 'TITL',
+        name: 'Mesin Chopper Mini Rumput Odot & Sayuran',
+        price: 1650000,
+        stock: 8,
+        estimate: 'Ready Stock',
+        icon: 'fa-plug-circle-bolt',
+        colorBg: 'bg-amber-100 text-amber-600',
+        shortDesc: 'Ukuran ringkas untuk peternak skala rumahan, suara halus dan konsumsi listrik rendah.',
+        specs: {
+          'Daya Motor Listrik': '375 Watt (1 Fasa, 220V)',
+          'Kapasitas Cacah': '80 – 120 kg / jam',
+          'Sistem Pengaman': 'Sakelar Emergency Stop + MCB',
+          'Dimensi': '55 cm x 40 cm x 75 cm'
+        },
+        isHeavyCargo: true
+      },
+      {
+        id: 5,
+        jurusan: 'TKR',
+        name: 'Jam Dinding Gir Transmisi & Rantai Keteng',
+        price: 185000,
+        stock: 12,
+        estimate: 'Ready Stock',
+        icon: 'fa-gears',
+        colorBg: 'bg-emerald-100 text-emerald-600',
+        shortDesc: 'Dekorasi dinding industrial dari suku cadang bekas kendaraan dengan finishing cat anti-karat.',
+        specs: {
+          'Material Utama': 'Gir Timing, Rantai Keteng & Busi Bekas',
+          'Finishing': 'Sandblasting + Clear Coat Anti-Karat',
+          'Diameter & Berat': 'Diameter 32 cm | Berat ± 1,8 kg',
+          'Mesin Jam': 'Quartz Sweep Movement (Tanpa Detak Berisik)'
+        },
+        isCustomArt: true
+      },
+      {
+        id: 6,
+        jurusan: 'TKR',
+        name: 'Wall Art Piston & Logo Bengkel Custom (Las)',
+        price: 230000,
+        stock: 7,
+        estimate: 'Pre-Order 4 Hari',
+        icon: 'fa-wrench',
+        colorBg: 'bg-emerald-100 text-emerald-600',
+        shortDesc: 'Hiasan dinding tempaan las presisi berbahan piston, stang seher, dan pelat besi untuk kafe/bengkel.',
+        specs: {
+          'Material Utama': 'Piston Aluminium, Stang Seher, Pelat Besi 2mm',
+          'Teknik Pengerjaan': 'Las Listrik SMAW & Poles Metalik',
+          'Dimensi': '45 cm x 30 cm',
+          'Kustomisasi': 'Bisa request tulisan/nama bengkel'
+        },
+        isCustomArt: true
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem('tefa_products')) || defaultProducts;
+    let cart = JSON.parse(localStorage.getItem('tefa_cart')) || [];
+    let orders = JSON.parse(localStorage.getItem('tefa_orders')) || [
+      {
+        id: 'INV-2026-0001',
+        customer: 'Bengkel Maju Jaya',
+        phone: '081234567890',
+        items: 'Wall Art Piston & Logo Bengkel Custom (1x)',
+        payment: 'QRIS',
+        total: 245000,
+        status: 'Proses Produksi'
+      }
+    ];
+    let currentCategory = 'ALL';
+
+    const saveState = () => {
+      localStorage.setItem('tefa_products', JSON.stringify(products));
+      localStorage.setItem('tefa_cart', JSON.stringify(cart));
+      localStorage.setItem('tefa_orders', JSON.stringify(orders));
+    };
+
+    const formatRupiah = (num) => 'Rp ' + Number(num).toLocaleString('id-ID');
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white');
+        btn.classList.add('text-slate-700');
+      });
+      const activeBtn = document.getElementById('btn-' + cat);
+      activeBtn.classList.add('bg-slate-900', 'text-white');
+      activeBtn.classList.remove('text-slate-700');
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const grid = document.getElementById('product-grid');
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === 'ALL' || p.jurusan === currentCategory;
+        const matchQuery = p.name.toLowerCase().includes(query) || p.shortDesc.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">Produk tidak ditemukan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const badgeClass = p.jurusan === 'DKV' ? 'badge-dkv' : (p.jurusan === 'TITL' ? 'badge-titl' : 'badge-tkr');
+        const outOfStock = p.stock <= 0;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+            <div>
+              <div class="h-44 ${p.colorBg} flex flex-col items-center justify-center relative">
+                <i class="fa-solid ${p.icon} text-5xl mb-2 opacity-85"></i>
+                <span class="text-[11px] font-semibold opacity-75">Karya Unit Produksi ${p.jurusan}</span>
+                <span class="absolute top-3 left-3 ${badgeClass} text-[11px] font-extrabold px-2.5 py-1 rounded-full">
+                  JURUSAN ${p.jurusan}
+                </span>
+                <span class="absolute top-3 right-3 bg-white/90 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-md">
+                  Stok: ${p.stock}
+                </span>
+              </div>
+              <div class="p-5">
+                <div class="text-[11px] text-slate-400 font-semibold mb-1"><i class="fa-regular fa-clock mr-1"></i>${p.estimate}</div>
+                <h3 class="font-bold text-base text-slate-900 leading-snug mb-2">${p.name}</h3>
+                <p class="text-xs text-slate-500 leading-relaxed mb-4">${p.shortDesc}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] text-slate-400 block">Harga</span>
+                <span class="font-extrabold text-base text-slate-900">${formatRupiah(p.price)}</span>
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="openProductModal(${p.id})" class="border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold px-3 py-2.5 rounded-xl transition">
+                  Detail
+                </button>
+                <button onclick="quickAdd(${p.id})" ${outOfStock ? 'disabled' : ''} class="${outOfStock ? 'bg-slate-300 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700'} text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                  ${outOfStock ? 'Habis' : '+ Keranjang'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      const modal = document.getElementById('product-modal');
+      const content = document.getElementById('modal-content');
+
+      const specsRows = Object.entries(p.specs).map(([k, v]) => `
+        <tr class="border-b border-slate-100">
+          <td class="py-2 text-xs font-semibold text-slate-500 w-1/3">${k}</td>
+          <td class="py-2 text-xs font-bold text-slate-800">${v}</td>
+        </tr>
+      `).join('');
+
+      let customFields = '';
+      if (p.isCustomShirt) {
+        customFields = `
+          <div class="bg-indigo-50/70 border border-indigo-100 p-4 rounded-xl space-y-3 mt-4">
+            <h4 class="text-xs font-extrabold text-indigo-900 uppercase">Opsi Kustomisasi Kaos DKV</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Pilih Ukuran</label>
+                <select id="opt-size" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white">
+                  <option value="S">S</option>
+                  <option value="M">M</option>
+                  <option value="L" selected>L</option>
+                  <option value="XL">XL</option>
+                  <option value="XXL">XXL</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Warna Kain</label>
+                <select id="opt-color" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white">
+                  <option value="Hitam Jet Black">Hitam Jet Black</option>
+                  <option value="Putih Solid">Putih Solid</option>
+                  <option value="Navy Blue">Navy Blue</option>
+                  <option value="Maroon">Maroon</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Unggah File Desain Custom (Opsional)</label>
+              <input type="file" id="opt-file" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white" />
+            </div>
+          </div>
+        `;
+      } else if (p.isCustomArt) {
+        customFields = `
+          <div class="bg-emerald-50/70 border border-emerald-100 p-4 rounded-xl space-y-2 mt-4">
+            <h4 class="text-xs font-extrabold text-emerald-900 uppercase">Catatan Kustomisasi TKR</h4>
+            <input type="text" id="opt-note" placeholder="Contoh: Tambah tulisan nama bengkel / kafe..." class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white" />
+          </div>
+        `;
+      } else if (p.isHeavyCargo) {
+        customFields = `
+          <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl mt-4 text-xs text-amber-900">
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i> <strong>Info Pengiriman TITL:</strong> Disarankan memilih opsi <strong>Kargo Barang Berat</strong> saat checkout.
+          </div>
+        `;
+      }
+
+      content.innerHTML = `
+        <div class="flex justify-between items-start mb-4">
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">JURUSAN ${p.jurusan}</span>
+          <button onclick="closeProductModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <h3 class="text-xl font-extrabold text-slate-900 mb-1">${p.name}</h3>
+        <p class="text-lg font-extrabold text-blue-600 mb-3">${formatRupiah(p.price)}</p>
+        <p class="text-xs text-slate-600 leading-relaxed mb-4">${p.shortDesc}</p>
+
+        <h4 class="text-xs font-extrabold text-slate-900 uppercase mb-2">Spesifikasi Teknis Produk</h4>
+        <table class="w-full mb-2">${specsRows}</table>
+
+        ${customFields}
+
+        <div class="mt-6 flex items-center gap-3">
+          <div class="w-24">
+            <label class="block text-[10px] font-bold text-slate-500 mb-1">Jumlah</label>
+            <input type="number" id="opt-qty" value="1" min="1" max="${p.stock}" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm font-bold text-center" />
+          </div>
+          <button onclick="addToCart(${p.id})" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm transition mt-4">
+            <i class="fa-solid fa-cart-plus mr-1.5"></i> Tambah ke Keranjang
+          </button>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    function quickAdd(id) {
+      const p = products.find(item => item.id === id);
+      if (!p || p.stock <= 0) return;
+      const defaultNote = p.isCustomShirt ? 'Ukuran L • Hitam Jet Black' : 'Standar';
+      pushCartItem(p, 1, defaultNote);
+      showToast(`"${p.name}" masuk keranjang!`);
+    }
+
+    function addToCart(id) {
+      const p = products.find(item => item.id === id);
+      const qty = Math.max(1, parseInt(document.getElementById('opt-qty').value) || 1);
+      if (qty > p.stock) {
+        alert('Jumlah melebihi stok tersedia!');
+        return;
+      }
+
+      let note = 'Standar';
+      if (p.isCustomShirt) {
+        const size = document.getElementById('opt-size').value;
+        const color = document.getElementById('opt-color').value;
+        const fileInput = document.getElementById('opt-file');
+        const fileName = fileInput && fileInput.files.length > 0 ? ` • File: ${fileInput.files[0].name}` : '';
+        note = `Ukuran ${size} • ${color}${fileName}`;
+      } else if (p.isCustomArt) {
+        const customText = document.getElementById('opt-note').value.trim();
+        note = customText ? `Custom: ${customText}` : 'Desain Standar';
+      }
+
+      pushCartItem(p, qty, note);
+      closeProductModal();
+      showToast(`"${p.name}" (${qty}x) masuk keranjang!`);
+    }
+
+    function pushCartItem(product, qty, note) {
+      const existing = cart.find(c => c.id === product.id && c.note === note);
+      if (existing) {
+        existing.qty = Math.min(product.stock, existing.qty + qty);
+      } else {
+        cart.push({
+          id: product.id,
+          jurusan: product.jurusan,
+          name: product.name,
+          price: product.price,
+          qty: qty,
+          note: note,
+          isHeavyCargo: !!product.isHeavyCargo
+        });
+      }
+      if (product.isHeavyCargo) {
+        document.getElementById('shipping-method').value = '65000';
+      }
+      saveState();
+      updateCartUI();
+    }
+
+    function updateQty(index, delta) {
+      const item = cart[index];
+      const prod = products.find(p => p.id === item.id);
+      const newQty = item.qty + delta;
+      if (newQty <= 0) {
+        cart.splice(index, 1);
+      } else if (prod && newQty <= prod.stock) {
+        item.qty = newQty;
+      }
+      saveState();
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveState();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').textContent = totalItems;
+
+      const listEl = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 text-slate-400">
+            <i class="fa-solid fa-cart-arrow-down text-4xl mb-3"></i>
+            <p class="text-sm font-semibold">Keranjang belanja masih kosong</p>
+            <p class="text-xs mt-1">Silakan pilih produk DKV, TITL, atau TKR.</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = cart.map((item, idx) => `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-white flex justify-between items-start gap-3">
+            <div class="flex-1">
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${item.jurusan}</span>
+              <h4 class="font-bold text-xs text-slate-900 mt-1">${item.name}</h4>
+              <p class="text-[11px] text-slate-500 mt-0.5">${item.note}</p>
+              <p class="text-xs font-extrabold text-blue-600 mt-1">${formatRupiah(item.price * item.qty)}</p>
+            </div>
+            <div class="flex flex-col items-end gap-2">
+              <button onclick="removeCartItem(${idx})" class="text-slate-400 hover:text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button>
+              <div class="flex items-center border border-slate-200 rounded-lg">
+                <button onclick="updateQty(${idx}, -1)" class="px-2 py-0.5 text-xs font-bold hover:bg-slate-100">-</button>
+                <span class="px-2 text-xs font-bold">${item.qty}</span>
+                <button onclick="updateQty(${idx}, 1)" class="px-2 py-0.5 text-xs font-bold hover:bg-slate-100">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const shipping = cart.length > 0 ? parseInt(document.getElementById('shipping-method').value) : 0;
+      document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
+      document.getElementById('cart-shipping').textContent = formatRupiah(shipping);
+      document.getElementById('cart-total').textContent = formatRupiah(subtotal + shipping);
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('hidden');
+      updateCartUI();
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        alert('Keranjang belanja Anda masih kosong!');
+        return;
+      }
+      const buyerName = document.getElementById('buyer-name').value.trim();
+      const buyerPhone = document.getElementById('buyer-phone').value.trim();
+      const buyerAddress = document.getElementById('buyer-address').value.trim();
+
+      if (!buyerName || !buyerPhone || !buyerAddress) {
+        alert('Mohon lengkapi Nama Pembeli, No. WhatsApp, dan Alamat Pengiriman.');
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const shipping = parseInt(document.getElementById('shipping-method').value);
+      const payment = document.getElementById('payment-method').value;
+      const grandTotal = subtotal + shipping;
+      const invCode = 'INV-2026-' + String(orders.length + 1).padStart(4, '0');
+
+      // Kurangi stok produk
+      cart.forEach(cItem => {
+        const prod = products.find(p => p.id === cItem.id);
+        if (prod) prod.stock = Math.max(0, prod.stock - cItem.qty);
+      });
+
+      const itemsSummary = cart.map(c => `${c.name} (${c.qty}x)`).join(', ');
+      orders.unshift({
+        id: invCode,
+        customer: buyerName,
+        phone: buyerPhone,
+        items: itemsSummary,
+        payment: payment,
+        total: grandTotal,
+        status: 'Menunggu Konfirmasi'
+      });
+
+      cart = [];
+      saveState();
+      renderProducts();
+      updateCartUI();
+      toggleCart();
+
+      // Tampilkan struk/invoice
+      document.getElementById('invoice-content').innerHTML = `
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto mb-3">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900">Pesanan Berhasil Dibuat!</h3>
+        <p class="text-xs text-slate-500 mt-1">Kode Invoice: <strong class="text-slate-800">${invCode}</strong></p>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-xs space-y-1.5 my-4">
+          <div class="flex justify-between"><span class="text-slate-500">Pemesan:</span><strong>${buyerName}</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Pembayaran:</span><strong>${payment}</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Total Tagihan:</span><strong class="text-blue-600">${formatRupiah(grandTotal)}</strong></div>
+        </div>
+        <p class="text-[11px] text-slate-500 mb-4">Pesanan Anda telah masuk ke <strong>Dashboard TEFA</strong> untuk diproses oleh tim unit produksi sekolah.</p>
+        <button onclick="document.getElementById('invoice-modal').classList.add('hidden')" class="w-full bg-slate-900 text-white font-bold py-2.5 rounded-xl text-xs">
+          Selesai & Kembali Belanja
+        </button>
+      `;
+      document.getElementById('invoice-modal').classList.remove('hidden');
+    }
+
+    function toggleAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) renderAdminDashboard();
+    }
+
+    function updateOrderStatus(idx, newStatus) {
+      orders[idx].status = newStatus;
+      saveState();
+      renderAdminDashboard();
+      showToast('Status pesanan diperbarui!');
+    }
+
+    function renderAdminDashboard() {
+      const totalOmzet = orders.reduce((s, o) => s + o.total, 0);
+      document.getElementById('admin-content').innerHTML = `
+        <div class="grid grid-cols-3 gap-4 mb-6">
+          <div class="bg-blue-50 border border-blue-100 p-4 rounded-xl">
+            <span class="text-[11px] font-bold text-blue-700">Total Pesanan</span>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">${orders.length}</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-xl">
+            <span class="text-[11px] font-bold text-emerald-700">Estimasi Omzet</span>
+            <p class="text-xl font-extrabold text-slate-900 mt-1">${formatRupiah(totalOmzet)}</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-100 p-4 rounded-xl">
+            <span class="text-[11px] font-bold text-amber-700">Total SKU Produk</span>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">${products.length}</p>
+          </div>
+        </div>
+
+        <h4 class="text-xs font-extrabold uppercase text-slate-700 mb-2">Daftar Pesanan Masuk</h4>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-700 font-bold">
+              <tr>
+                <th class="p-3">Invoice</th>
+                <th class="p-3">Pemesan</th>
+                <th class="p-3">Produk</th>
+                <th class="p-3">Total</th>
+                <th class="p-3">Status Produksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              ${orders.map((o, idx) => `
+                <tr>
+                  <td class="p-3 font-bold">${o.id}</td>
+                  <td class="p-3">${o.customer}</td>
+                  <td class="p-3">${o.items}</td>
+                  <td class="p-3 font-bold text-blue-600">${formatRupiah(o.total)}</td>
+                  <td class="p-3">
+                    <select onchange="updateOrderStatus(${idx}, this.value)" class="border border-slate-300 rounded-lg px-2 py-1 text-xs bg-white font-semibold">
+                      <option value="Menunggu Konfirmasi" ${o.status === 'Menunggu Konfirmasi' ? 'selected' : ''}>Menunggu Konfirmasi</option>
+                      <option value="Proses Produksi" ${o.status === 'Proses Produksi' ? 'selected' : ''}>Proses Produksi</option>
+                      <option value="Dikirim" ${o.status === 'Dikirim' ? 'selected' : ''}>Dikirim</option>
+                      <option value="Selesai" ${o.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                    </select>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // Inisialisasi awal
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
